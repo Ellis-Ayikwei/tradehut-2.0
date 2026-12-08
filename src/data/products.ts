@@ -25,6 +25,8 @@ export interface Product {
     capabilities?: string[];
     stack: string[];
     url: string;
+    /** Real screenshot of the product. Leave unset rather than use a mockup. */
+    image?: { src: string; alt: string; width: number; height: number };
 }
 
 export const products: Product[] = [
@@ -44,6 +46,12 @@ export const products: Product[] = [
         ],
         stack: ['React', 'Node.js', 'PostgreSQL'],
         url: 'https://scrubimail.com',
+        image: {
+            src: '/assets/images/hero/Macbook-Air-192.168.100.12.png',
+            alt: 'ScrubiMail dashboard showing a single email validation result with syntax, DNS and SMTP checks',
+            width: 1387,
+            height: 797,
+        },
     },
     {
         slug: 'tradehut-store',

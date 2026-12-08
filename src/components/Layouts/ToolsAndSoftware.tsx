@@ -17,13 +17,13 @@ const ToolsAndSoftware: React.FC = () => (
                 </p>
             </header>
 
-            <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
-                {ownProducts.map((product, i) => (
-                    <ProductFeature key={product.slug} product={product} reversed={i % 2 === 1} />
+            <div className="mt-14 grid gap-16 lg:grid-cols-2 lg:gap-12">
+                {ownProducts.map((product) => (
+                    <ProductFeature key={product.slug} product={product} hideImage />
                 ))}
             </div>
 
-            <div className="mt-28 sm:mt-36">
+            <div className="mt-24 sm:mt-28">
                 <div className="mb-6 flex items-end justify-between gap-4">
                     <h3 className="text-xl font-semibold text-white">Client work</h3>
                     <Link

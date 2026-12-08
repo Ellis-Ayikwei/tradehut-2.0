@@ -38,6 +38,8 @@ export interface ServiceConfig {
     slug: string;
     path: string;
     name: string;
+    /** One line for menus and link lists. */
+    short: string;
     metaTitle: string;
     metaDescription: string;
     headline: string;
@@ -65,6 +67,7 @@ const softwareDevelopment: ServiceConfig = {
     slug: 'software-development',
     path: '/services/software-development',
     name: 'Software development',
+    short: 'Web, mobile and desktop apps, APIs and e-commerce',
     metaTitle: 'Software development: web, mobile and desktop apps | TradeHut',
     metaDescription:
         'Custom web apps, mobile apps, e-commerce stores, APIs and desktop software, designed, built and maintained by TradeHut in Ghana.',
@@ -182,6 +185,7 @@ const deviceRepair: ServiceConfig = {
     slug: 'device-repair',
     path: '/services/device-repair',
     name: 'Device repair',
+    short: 'Phones, laptops, tablets and desktops',
     metaTitle: 'Phone, laptop and tablet repair in Ghana | TradeHut',
     metaDescription:
         'Screen, battery, charging port and motherboard repairs for phones, laptops, tablets and desktops. Free diagnosis, 90-day warranty.',
@@ -253,6 +257,7 @@ const itSolutions: ServiceConfig = {
     slug: 'it-solutions',
     path: '/services/it-solutions',
     name: 'IT solutions',
+    short: 'Networks, cloud, security and servers',
     metaTitle: 'Business IT: networks, cloud, security and servers | TradeHut',
     metaDescription:
         'Network setup, cloud migration, cybersecurity and server management for businesses in Ghana, on a monthly plan.',
@@ -321,6 +326,7 @@ const techSupport: ServiceConfig = {
     slug: 'tech-support',
     path: '/services/tech-support',
     name: 'Tech support',
+    short: 'Remote, on-site and managed support',
     metaTitle: 'Remote and on-site tech support | TradeHut',
     metaDescription:
         'Remote, on-site and managed IT support for homes and businesses in Ghana. Software issues, hardware, networks and security.',

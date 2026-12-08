@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react';
 import { ArrowRight, Check, ChevronDown, Phone } from 'lucide-react';
 import ServiceRequestDialog from './ServiceRequestDialog';
 import { CONTACT_PHONE, CONTACT_PHONE_HREF, ServiceConfig, services } from '../../data/services';
@@ -216,13 +217,13 @@ const ServicePage: React.FC<{ service: ServiceConfig }> = ({ service }) => {
                         <SectionHeading id="faq-heading" title="Questions" />
                         <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-2">
                             {service.faqs.map((faq) => (
-                                <details key={faq.question} className="group py-5">
-                                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-white focus:outline-none focus-visible:text-brand-light [&::-webkit-details-marker]:hidden">
+                                <Disclosure key={faq.question} as="div" className="py-5">
+                                    <DisclosureButton className="group flex w-full items-center justify-between gap-4 text-left text-base font-medium text-white focus-visible:outline-none data-[focus]:text-brand-light">
                                         {faq.question}
-                                        <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
-                                    </summary>
-                                    <p className="mt-3 max-w-prose leading-relaxed text-slate-400">{faq.answer}</p>
-                                </details>
+                                        <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-data-[open]:rotate-180" aria-hidden="true" />
+                                    </DisclosureButton>
+                                    <DisclosurePanel className="mt-3 max-w-prose leading-relaxed text-slate-400">{faq.answer}</DisclosurePanel>
+                                </Disclosure>
                             ))}
                         </div>
                     </div>
