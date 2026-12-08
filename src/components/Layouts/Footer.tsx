@@ -165,14 +165,6 @@ const Footer: React.FC = () => {
                                 <Shield className="w-4 h-4 text-green-400" />
                                 <span>No spam, ever</span>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <Clock className="w-4 h-4 text-brand" />
-                                <span>Weekly updates</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Award className="w-4 h-4 text-gray-300" />
-                                <span>Exclusive offers</span>
-                            </div>
                         </div>
                     </div>
                 </motion.div>
@@ -282,20 +274,6 @@ const Footer: React.FC = () => {
                             ))}
                         </div>
 
-                        {/* Payment Methods */}
-                        <div className="flex items-center gap-4">
-                            <span className="text-gray-400 text-sm">Accepted Payments:</span>
-                            <div className="flex items-center gap-2">
-                                {['Visa', 'Mastercard', 'PayPal', 'Apple Pay'].map((payment) => (
-                                    <div
-                                        key={payment}
-                                        className="px-3 py-1 bg-white/5 backdrop-blur-sm border border-white/10 rounded text-xs text-gray-400"
-                                    >
-                                        {payment}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
                     </div>
                 </motion.div>
             </div>

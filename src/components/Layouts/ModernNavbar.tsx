@@ -1,377 +1,205 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-    Menu, 
-    X, 
-    Home, 
-    Info, 
-    Wrench, 
-    ShoppingBag, 
-    Phone,
-    ChevronDown,
-    Globe,
-    Zap,
-    Shield,
-    Users,
-    Award
-} from 'lucide-react';
-import { 
-    IconDeviceMobile,
-    IconDeviceLaptop,
-    IconServer,
-    IconCode,
-    IconBrandApple,
-    IconBrandWindows,
-    IconBrandAndroid,
-    IconHeadset
-} from '@tabler/icons-react';
+import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import {
+    Dialog,
+    DialogPanel,
+    Disclosure,
+    DisclosureButton,
+    DisclosurePanel,
+    Popover,
+    PopoverButton,
+    PopoverGroup,
+    PopoverPanel,
+} from '@headlessui/react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import ContactModal from './ContactModal';
+import { services } from '../../data/services';
+import { ownProducts, displayHost } from '../../data/products';
 
-interface NavItemProps {
-    item: {
-        name: string;
-        path?: string;
-        action?: () => void;
-        icon?: React.ReactNode;
-        children?: Array<{
-            name: string;
-            path: string;
-            icon?: React.ReactNode;
-            description?: string;
-        }>;
-    };
-    isMobile?: boolean;
+/**
+ * Site header. Built on Headless UI (Popover for flyouts, Dialog for the mobile
+ * menu, Disclosure for its sections) so focus handling, Escape, outside-click
+ * and ARIA come from the library rather than hand-rolled state.
+ */
+
+interface MenuLink {
+    name: string;
+    description: string;
+    href: string;
+    external?: boolean;
 }
 
+const serviceLinks: MenuLink[] = services.map((s) => ({ name: s.name, description: s.short, href: s.path }));
+
+const productLinks: MenuLink[] = [
+    ...ownProducts.map((p) => ({ name: p.name, description: p.category, href: p.url, external: true })),
+    { name: 'All projects', description: 'Products and client work', href: '/projects' },
+];
+
+const menus = [
+    { name: 'Services', links: serviceLinks },
+    { name: 'Products', links: productLinks },
+];
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `text-sm font-medium transition-colors ${isActive ? 'text-white' : 'text-slate-300 hover:text-white'}`;
+
+const MenuItemLink: React.FC<{ link: MenuLink; onNavigate?: () => void; className: string; children: React.ReactNode }> = ({
+    link,
+    onNavigate,
+    className,
+    children,
+}) =>
+    link.external ? (
+        <a href={link.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onNavigate}>
+            {children}
+        </a>
+    ) : (
+        <Link to={link.href} className={className} onClick={onNavigate}>
+            {children}
+        </Link>
+    );
+
 const ModernNavbar: React.FC = () => {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-    const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-    const location = useLocation();
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [contactOpen, setContactOpen] = useState(false);
 
-    const navItems = [
-        { 
-            name: 'Home', 
-            path: '/',
-            icon: <Home className="w-4 h-4" />
-        },
-        { 
-            name: 'About', 
-            path: '/aboutUs',
-            icon: <Info className="w-4 h-4" />
-        },
-        { 
-            name: 'Services', 
-            path: '#services',
-            icon: <Wrench className="w-4 h-4" />,
-            children: [
-                {
-                    name: 'Software Development & AI',
-                    path: '/services/software-development',
-                    icon: <IconCode className="w-5 h-5" />,
-                    description: 'Web, mobile, desktop & AI-powered apps'
-                },
-                {
-                    name: 'IT Solutions',
-                    path: '/services/it-solutions',
-                    icon: <IconServer className="w-5 h-5" />,
-                    description: 'Complete IT infrastructure support'
-                },
-                {
-                    name: 'Tech Support',
-                    path: '/services/tech-support',
-                    icon: <IconHeadset className="w-5 h-5" />,
-                    description: '24/7 technical assistance'
-                },
-                {
-                    name: 'Device Repair',
-                    path: '/services/device-repair',
-                    icon: <IconDeviceMobile className="w-5 h-5" />,
-                    description: 'Professional repair for all devices'
-                }
-            ]
-        },
-        { 
-            name: 'Products', 
-            path: '#products',
-            icon: <ShoppingBag className="w-4 h-4" />,
-            children: [
-                {
-                    name: 'Apple Devices',
-                    path: '#apple',
-                    icon: <IconBrandApple className="w-5 h-5" />,
-                    description: 'iPhones, iPads, MacBooks'
-                },
-                {
-                    name: 'Windows Devices',
-                    path: '#windows',
-                    icon: <IconBrandWindows className="w-5 h-5" />,
-                    description: 'Laptops, Desktops, Tablets'
-                },
-                {
-                    name: 'Android Devices',
-                    path: '#android',
-                    icon: <IconBrandAndroid className="w-5 h-5" />,
-                    description: 'Smartphones & Tablets'
-                },
-                {
-                    name: 'Accessories',
-                    path: '#accessories',
-                    icon: <IconDeviceLaptop className="w-5 h-5" />,
-                    description: 'Cases, Chargers, & More'
-                }
-            ]
-        },
-        {
-            name: 'Contact',
-            action: () => setIsContactModalOpen(true),
-            icon: <Phone className="w-4 h-4" />
-        }
-    ];
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    const scrollToSection = (elementId: string) => {
-        const element = document.querySelector(elementId);
-        if (element) {
-            element.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start',
-            });
-        }
-    };
-
-    const NavItem: React.FC<NavItemProps> = ({ item, isMobile = false }) => {
-        const isActive = location.pathname === item.path || location.hash === item.path;
-        const hasDropdown = item.children && item.children.length > 0;
-
-        const handleClick = () => {
-            if (item.action) {
-                item.action();
-            } else if (item.path?.startsWith('#')) {
-                scrollToSection(item.path);
-                if (isMobile) setIsMobileMenuOpen(false);
-            }
-            if (hasDropdown && !isMobile) {
-                setActiveDropdown(activeDropdown === item.name ? null : item.name);
-            }
-        };
-
-        return (
-            <div className="relative group">
-                <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="relative"
-                >
-                    {item.path && !item.path.startsWith('#') ? (
-                        <Link
-                            to={item.path}
-                            className={`flex items-center gap-2 px-2 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
-                                isActive
-                                    ? 'text-white bg-white/10'
-                                    : 'text-gray-300 hover:text-white hover:bg-white/5'
-                            }`}
-                            onClick={() => isMobile && setIsMobileMenuOpen(false)}
-                        >
-                            {item.icon}
-                            <span>{item.name}</span>
-                            {hasDropdown && <ChevronDown className="w-3 h-3 ml-1" />}
-                        </Link>
-                    ) : (
-                        <button
-                            onClick={handleClick}
-                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
-                                isActive
-                                    ? 'text-white bg-white/10'
-                                    : 'text-gray-300 hover:text-white hover:bg-white/5'
-                            }`}
-                        >
-                            {item.icon}
-                            <span>{item.name}</span>
-                            {hasDropdown && <ChevronDown className="w-3 h-3 ml-1" />}
-                        </button>
-                    )}
-                </motion.div>
-
-                {/* Dropdown Menu */}
-                {hasDropdown && !isMobile && (
-                    <AnimatePresence>
-                        {activeDropdown === item.name && (
-                            <motion.div
-                                initial={{ opacity: 0, y: -10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.2 }}
-                                className="absolute top-full left-0 mt-2 w-72 bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 overflow-hidden z-50"
-                            >
-                                <div className="p-2">
-                                    {item.children?.map((child) => (
-                                        <Link
-                                            key={child.path}
-                                            to={child.path}
-                                            onClick={() => setActiveDropdown(null)}
-                                            className="w-full flex items-start gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all duration-200 group"
-                                        >
-                                            <div className="text-brand-light group-hover:text-brand transition-colors">
-                                                {child.icon}
-                                            </div>
-                                            <div className="text-left">
-                                                <div className="font-medium text-white transition-colors">
-                                                    {child.name}
-                                                </div>
-                                                {child.description && (
-                                                    <div className="text-xs text-gray-400 mt-0.5">
-                                                        {child.description}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </Link>
-                                    ))}
-                                </div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                )}
-            </div>
-        );
+    const openContact = () => {
+        setMobileOpen(false);
+        setContactOpen(true);
     };
 
     return (
         <>
-            <motion.header
-                initial={{ y: -100 }}
-                animate={{ y: 0 }}
-                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-                    isScrolled 
-                        ? 'py-2' 
-                        : 'py-4'
-                }`}
-            >
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <nav className={`relative rounded-2xl transition-all duration-500 ${
-                        isScrolled
-                            ? 'bg-slate-900/80 backdrop-blur-xl shadow-xl border border-white/10'
-                            : 'bg-slate-900/60 backdrop-blur-md shadow-lg border border-white/10'
-                    }`}>
-                        <div className="px-6 py-2">
-                            {/* Desktop Navigation */}
-                            <div className="hidden lg:flex items-center justify-between">
-                                {/* Logo */}
-                                <Link to="/" className="flex items-center gap-2 group">
-                                    <motion.img
-                                        src="/assets/images/hero/tradehutfullText.png"
-                                        alt="TradeHut Logo"
-                                        className="h-8 object-contain transition-transform duration-300 group-hover:scale-105"
-                                        whileHover={{ scale: 1.05 }}
-                                    />
-                                </Link>
+            <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-md">
+                <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+                    <Link to="/" className="-m-1.5 shrink-0 p-1.5">
+                        <span className="sr-only">TradeHut home</span>
+                        <img src="/assets/images/hero/tradehutfullText.png" alt="" className="hidden h-7 w-auto lg:block" />
+                        <img src="/assets/images/hero/tradehut logo.png" alt="" className="h-8 w-auto lg:hidden" />
+                    </Link>
 
-                                {/* Center Navigation */}
-                                <div className="flex items-center gap-2">
-                                    {navItems.slice(0, -1).map((item) => (
-                                        <NavItem key={item.name} item={item} />
-                                    ))}
-                                </div>
+                    <PopoverGroup className="hidden items-center gap-8 lg:flex">
+                        <NavLink to="/" end className={navLinkClass}>
+                            Home
+                        </NavLink>
+                        <NavLink to="/aboutUs" className={navLinkClass}>
+                            About
+                        </NavLink>
 
-                                {/* CTA Button */}
-                                <div className="flex items-center gap-4">
-                                    <motion.button
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        onClick={() => setIsContactModalOpen(true)}
-                                        className="flex items-center gap-2 px-6 py-2.5 bg-brand text-white rounded-xl font-medium shadow-lg hover:bg-brand-hover transition-colors"
-                                    >
-                                        <Phone className="w-4 h-4" />
-                                        <span>Get in Touch</span>
-                                    </motion.button>
-                                </div>
-                            </div>
-
-                            {/* Mobile Navigation */}
-                            <div className="lg:hidden flex items-center justify-between">
-                                {/* Logo */}
-                                <Link to="/" className="flex items-center gap-2">
-                                    <motion.img
-                                        src="/assets/images/hero/tradehut logo.png"
-                                        alt="TradeHut Logo"
-                                        className="h-8 object-contain"
-                                    />
-                                </Link>
-
-                                {/* Mobile Menu Button */}
-                                <motion.button
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
+                        {menus.map((menu) => (
+                            <Popover key={menu.name} className="relative">
+                                <PopoverButton className="group flex items-center gap-1 text-sm font-medium text-slate-300 rounded transition-colors hover:text-white focus-visible:outline-none data-[open]:text-white data-[focus]:text-white data-[focus]:outline data-[focus]:outline-2 data-[focus]:outline-offset-4 data-[focus]:outline-brand-light">
+                                    {menu.name}
+                                    <ChevronDown className="h-4 w-4 text-slate-500 transition-transform group-data-[open]:rotate-180" aria-hidden="true" />
+                                </PopoverButton>
+                                <PopoverPanel
+                                    transition
+                                    anchor={{ to: 'bottom start', gap: 16 }}
+                                    className="z-50 w-80 rounded-xl border border-white/10 bg-slate-900 p-2 shadow-2xl shadow-black/40 transition duration-150 ease-out data-[closed]:-translate-y-1 data-[closed]:opacity-0"
                                 >
-                                    {isMobileMenuOpen ? (
-                                        <X className="w-6 h-6 text-white" />
-                                    ) : (
-                                        <Menu className="w-6 h-6 text-white" />
-                                    )}
-                                </motion.button>
-                            </div>
-
-                            {/* Mobile Menu */}
-                            <AnimatePresence>
-                                {isMobileMenuOpen && (
-                                    <motion.div
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: 'auto' }}
-                                        exit={{ opacity: 0, height: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                        className="lg:hidden mt-4 pb-2"
-                                    >
-                                        <div className="space-y-2">
-                                            {navItems.map((item) => (
-                                                <div key={item.name}>
-                                                    <NavItem item={item} isMobile />
-                                                    {item.children && (
-                                                        <div className="ml-8 mt-2 space-y-1">
-                                                            {item.children.map((child) => (
-                                                                <Link
-                                                                    key={child.path}
-                                                                    to={child.path}
-                                                                    onClick={() => setIsMobileMenuOpen(false)}
-                                                                    className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                                                                >
-                                                                    {child.icon}
-                                                                    <span>{child.name}</span>
-                                                                </Link>
-                                                            ))}
-                                                        </div>
+                                    {({ close }) => (
+                                        <>
+                                            {menu.links.map((link) => (
+                                                <MenuItemLink
+                                                    key={link.href}
+                                                    link={link}
+                                                    onNavigate={() => close()}
+                                                    className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-white/5 focus:bg-white/5 focus:outline-none"
+                                                >
+                                                    <span>
+                                                        <span className="block text-sm font-medium text-white">{link.name}</span>
+                                                        <span className="mt-0.5 block text-sm text-slate-400">{link.description}</span>
+                                                    </span>
+                                                    {link.external && (
+                                                        <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 group-hover:text-white" aria-label="Opens in a new tab" />
                                                     )}
-                                                </div>
+                                                </MenuItemLink>
                                             ))}
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                                        </>
+                                    )}
+                                </PopoverPanel>
+                            </Popover>
+                        ))}
+                    </PopoverGroup>
+
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={openContact}
+                            className="hidden rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:block"
+                        >
+                            Get in touch
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setMobileOpen(true)}
+                            className="-m-2 rounded-lg p-2 text-slate-300 hover:bg-white/5 hover:text-white lg:hidden"
+                        >
+                            <span className="sr-only">Open menu</span>
+                            <Menu className="h-6 w-6" aria-hidden="true" />
+                        </button>
+                    </div>
+                </nav>
+
+                <Dialog open={mobileOpen} onClose={setMobileOpen} className="lg:hidden">
+                    <div className="fixed inset-0 z-50 bg-black/60" aria-hidden="true" />
+                    <DialogPanel className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col overflow-y-auto border-l border-white/10 bg-slate-950 px-6 pb-6">
+                        <div className="flex h-16 items-center justify-between">
+                            <Link to="/" onClick={() => setMobileOpen(false)} className="-m-1.5 p-1.5">
+                                <span className="sr-only">TradeHut home</span>
+                                <img src="/assets/images/hero/tradehut logo.png" alt="" className="h-8 w-auto" />
+                            </Link>
+                            <button type="button" onClick={() => setMobileOpen(false)} className="-m-2 rounded-lg p-2 text-slate-300 hover:bg-white/5 hover:text-white">
+                                <span className="sr-only">Close menu</span>
+                                <X className="h-6 w-6" aria-hidden="true" />
+                            </button>
                         </div>
-                    </nav>
-                </div>
-            </motion.header>
 
-            {/* Add Contact Modal */}
-            <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
+                        <div className="mt-4 flex-1 divide-y divide-white/10">
+                            <div className="space-y-1 py-4">
+                                <Link to="/" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2 text-base font-medium text-white hover:bg-white/5">
+                                    Home
+                                </Link>
+                                <Link to="/aboutUs" onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2 text-base font-medium text-white hover:bg-white/5">
+                                    About
+                                </Link>
+                            </div>
+                            {menus.map((menu) => (
+                                <Disclosure key={menu.name} as="div" className="py-4">
+                                    <DisclosureButton className="group flex w-full items-center justify-between rounded-lg px-3 py-2 text-base font-medium text-white hover:bg-white/5 focus-visible:outline-none data-[focus]:outline data-[focus]:outline-2 data-[focus]:outline-brand-light">
+                                        {menu.name}
+                                        <ChevronDown className="h-5 w-5 text-slate-500 transition-transform group-data-[open]:rotate-180" aria-hidden="true" />
+                                    </DisclosureButton>
+                                    <DisclosurePanel className="mt-1 space-y-1">
+                                        {menu.links.map((link) => (
+                                            <MenuItemLink
+                                                key={link.href}
+                                                link={link}
+                                                onNavigate={() => setMobileOpen(false)}
+                                                className="flex items-center justify-between rounded-lg py-2 pl-6 pr-3 text-sm text-slate-300 hover:bg-white/5 hover:text-white"
+                                            >
+                                                {link.name}
+                                                {link.external && <span className="text-xs text-slate-500">{displayHost(link.href)}</span>}
+                                            </MenuItemLink>
+                                        ))}
+                                    </DisclosurePanel>
+                                </Disclosure>
+                            ))}
+                        </div>
 
-            {/* Click outside to close dropdown */}
-            {activeDropdown && (
-                <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setActiveDropdown(null)}
-                />
-            )}
+                        <button
+                            type="button"
+                            onClick={openContact}
+                            className="mt-6 w-full rounded-lg bg-brand px-4 py-3 text-sm font-medium text-white hover:bg-brand-hover"
+                        >
+                            Get in touch
+                        </button>
+                    </DialogPanel>
+                </Dialog>
+            </header>
+
+            <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
         </>
     );
 };

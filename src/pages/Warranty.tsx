@@ -10,9 +10,9 @@ const warrantyInfo = {
         exclusions: ['Physical damage after repair', 'Unauthorized modifications', 'Water damage']
     },
     extended: {
-        duration: '1 year',
-        coverage: ['All standard coverage', 'Priority support', 'Free diagnostics'],
-        price: 'Available for additional fee'
+        duration: 'Ask us',
+        coverage: ['All standard coverage', 'Longer cover period'],
+        price: 'Available for an additional fee. Ask for options when you book your repair.'
     }
 };
 

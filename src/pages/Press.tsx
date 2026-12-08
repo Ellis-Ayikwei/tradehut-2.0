@@ -134,11 +134,11 @@ const Press: React.FC = () => {
                             are welcome to reach out for interviews, quotes, or more information about TradeHut.
                         </p>
                         <a
-                            href="mailto:press@tradehut.com"
+                            href="mailto:info@tradehut.com"
                             className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white rounded-xl font-medium hover:bg-brand-hover transition-all duration-300"
                         >
                             <Mail className="w-4 h-4" />
-                            <span>press@tradehut.com</span>
+                            <span>info@tradehut.com</span>
                         </a>
                     </motion.div>
                 </div>
