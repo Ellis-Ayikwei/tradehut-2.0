@@ -7,8 +7,7 @@
  * can back them with real numbers.
  */
 
-// TODO: point this at the live storefront URL once confirmed.
-export const TRADEHUT_STORE_URL = 'https://tradehut.com';
+export const TRADEHUT_STORE_URL = 'https://thetradehut.com';
 
 export type ProductKind = 'own' | 'client';
 

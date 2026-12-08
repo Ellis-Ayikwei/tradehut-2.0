@@ -14,7 +14,7 @@ import {
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import ContactModal from './ContactModal';
 import { services } from '../../data/services';
-import { ownProducts, displayHost } from '../../data/products';
+import { TRADEHUT_STORE_URL, displayHost } from '../../data/products';
 
 /**
  * Site header. Built on Headless UI (Popover for flyouts, Dialog for the mobile
@@ -31,14 +31,9 @@ interface MenuLink {
 
 const serviceLinks: MenuLink[] = services.map((s) => ({ name: s.name, description: s.short, href: s.path }));
 
-const productLinks: MenuLink[] = [
-    ...ownProducts.map((p) => ({ name: p.name, description: p.category, href: p.url, external: true })),
-    { name: 'All projects', description: 'Products and client work', href: '/projects' },
-];
 
 const menus = [
     { name: 'Services', links: serviceLinks },
-    { name: 'Products', links: productLinks },
 ];
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -121,6 +116,10 @@ const ModernNavbar: React.FC = () => {
                                 </PopoverPanel>
                             </Popover>
                         ))}
+
+                        <a href={TRADEHUT_STORE_URL} className="text-sm font-medium text-slate-300 transition-colors hover:text-white">
+                            Products
+                        </a>
                     </PopoverGroup>
 
                     <div className="flex items-center gap-2">
@@ -183,6 +182,11 @@ const ModernNavbar: React.FC = () => {
                                                 {link.external && <span className="text-xs text-slate-500">{displayHost(link.href)}</span>}
                                             </MenuItemLink>
                                         ))}
+                            <div className="py-4">
+                                <a href={TRADEHUT_STORE_URL} className="block rounded-lg px-3 py-2 text-base font-medium text-white hover:bg-white/5">
+                                    Products
+                                </a>
+                            </div>
                                     </DisclosurePanel>
                                 </Disclosure>
                             ))}
