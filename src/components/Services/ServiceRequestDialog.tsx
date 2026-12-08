@@ -154,7 +154,7 @@ const ServiceRequestDialog: React.FC<Props> = ({ service, open, onClose, initial
                                     <Check className="h-6 w-6" aria-hidden="true" />
                                 </div>
                                 <p className="mx-auto mt-4 max-w-sm text-slate-300">
-                                    Thanks. We'll get back to you within one business day. For anything urgent, call{' '}
+                                    Thanks, we've got your request and will get back to you. For anything urgent, call{' '}
                                     <a href={CONTACT_PHONE_HREF} className="text-white underline underline-offset-4">
                                         {CONTACT_PHONE}
                                     </a>

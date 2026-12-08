@@ -50,13 +50,6 @@ const values = [
     }
 ];
 
-const achievements = [
-    { number: '7+', label: 'Years of Excellence', icon: <Award className="w-6 h-6" /> },
-    { number: '100+', label: 'Happy Customers', icon: <Users className="w-6 h-6" /> },
-    { number: '98%', label: 'Client Satisfaction', icon: <Star className="w-6 h-6" /> },
-    { number: '24/7', label: 'Support Available', icon: <Shield className="w-6 h-6" /> }
-];
-
 const AboutUs: React.FC = () => {
     const [isContactModalOpen, setIsContactModalOpen] = useState(false);
     const { ref: headerRef, inView: headerInView } = useInView({ threshold: 0.1, triggerOnce: true });
@@ -116,17 +109,16 @@ const AboutUs: React.FC = () => {
                     >
                         <div className="space-y-4">
                             <h3 className="text-3xl font-bold text-white">
-                                Leading the Future of Technology
+                                Software and repairs, under one roof
                             </h3>
                             <p className="text-gray-300 leading-relaxed">
-                                Since our inception, TradeHut has been at the forefront of technological innovation. 
-                                We combine deep industry expertise with cutting-edge technology to deliver solutions 
-                                that not only meet today's challenges but anticipate tomorrow's opportunities.
+                                TradeHut is a technology company in Ghana. We build software, including our own
+                                products ScrubiMail and the TradeHut Store, and we repair and support the devices
+                                people and businesses rely on every day.
                             </p>
                             <p className="text-gray-300 leading-relaxed">
-                                Our team of passionate experts works tirelessly to ensure that every client receives 
-                                personalized attention and solutions tailored to their unique needs. From startups to 
-                                enterprises, we've helped businesses across industries harness the power of technology.
+                                Every client works directly with the people doing the work, and every job starts
+                                with a clear quote. See what we've shipped on our projects page.
                             </p>
                         </div>
 
@@ -200,31 +192,6 @@ const AboutUs: React.FC = () => {
                                 <div className="text-gray-300 text-xs">Founder &amp; Lead Engineer</div>
                             </div>
 
-                            {/* Floating Stats */}
-                            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                                <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                                    {achievements.map((stat, index) => (
-                                        <motion.div
-                                            key={index}
-                                            initial={{ opacity: 0, scale: 0.5 }}
-                                            animate={contentInView ? { opacity: 1, scale: 1 } : {}}
-                                            transition={{ delay: 0.4 + index * 0.1, type: "spring" }}
-                                            whileHover={{ scale: 1.05 }}
-                                            className="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20"
-                                        >
-                                            <div className="text-brand-light mb-1 flex justify-center">
-                                                {stat.icon}
-                                            </div>
-                                            <div className="text-2xl font-bold text-white mb-0.5">
-                                                {stat.number}
-                                            </div>
-                                            <div className="text-xs text-gray-300">
-                                                {stat.label}
-                                            </div>
-                                        </motion.div>
-                                    ))}
-                                </div>
-                            </div>
                         </div>
                     </motion.div>
                 </div>
@@ -276,7 +243,7 @@ const AboutUs: React.FC = () => {
                         <IconRocket className="w-12 h-12 text-brand mb-4" />
                         <h3 className="text-2xl font-bold text-white mb-2">Ready to Start Your Journey?</h3>
                         <p className="text-gray-400 mb-6 max-w-md">
-                            Join our growing list of satisfied customers who have transformed their business with TradeHut
+                            Tell us what you need and we'll come back with a plan and a quote
                         </p>
                         <div className="flex flex-wrap gap-4 justify-center">
                             <motion.button

@@ -1,157 +1,85 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Linkedin, Github, Mail, Code } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Github, Mail } from 'lucide-react';
+import { usePageMeta } from '../hooks/usePageMeta';
 
-const teamMembers = [
+/**
+ * Only real people go on this page. Add a member here once they've agreed to be
+ * listed, with their real photo and links.
+ */
+const team = [
     {
-        id: 1,
-        name: 'John Doe',
-        role: 'CEO & Founder',
-        bio: 'Tech enthusiast with 15+ years of experience in software development and business strategy.',
-        image: 'https://via.placeholder.com/300',
-        linkedin: '#',
-        github: '#',
-        email: 'john@tradehut.com'
+        name: 'Ellis Ayikwei',
+        role: 'Founder and lead engineer',
+        bio: 'Founded TradeHut and builds its software, including ScrubiMail and the TradeHut Store.',
+        image: '/assets/images/team/ellis.jpg',
+        links: [
+            { label: 'GitHub', href: 'https://github.com/Ellis-Ayikwei', icon: Github },
+            { label: 'Email', href: 'mailto:info@tradehut.com', icon: Mail },
+        ],
     },
-    {
-        id: 2,
-        name: 'Jane Smith',
-        role: 'CTO',
-        bio: 'Full-stack developer and cloud architect specializing in scalable enterprise solutions.',
-        image: 'https://via.placeholder.com/300',
-        linkedin: '#',
-        github: '#',
-        email: 'jane@tradehut.com'
-    },
-    {
-        id: 3,
-        name: 'Mike Johnson',
-        role: 'Head of Operations',
-        bio: 'Operations expert focused on delivering exceptional customer service and streamlined processes.',
-        image: 'https://via.placeholder.com/300',
-        linkedin: '#',
-        github: '#',
-        email: 'mike@tradehut.com'
-    },
-    {
-        id: 4,
-        name: 'Sarah Williams',
-        role: 'Lead Developer',
-        bio: 'Frontend specialist passionate about creating beautiful and intuitive user experiences.',
-        image: 'https://via.placeholder.com/300',
-        linkedin: '#',
-        github: '#',
-        email: 'sarah@tradehut.com'
-    }
 ];
 
 const Team: React.FC = () => {
-    const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
+    usePageMeta({ title: 'Team | TradeHut', description: 'The people behind TradeHut.', path: '/team' });
 
     return (
-        <div className="min-h-screen bg-black">
-            <section className="pt-32 pb-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 relative overflow-hidden">
-                <div className="absolute inset-0">
-                    <div className="absolute top-1/4 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
-                </div>
+        <main className="min-h-screen bg-slate-950">
+            <div className="mx-auto max-w-6xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
+                <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white">
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    Home
+                </Link>
 
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <Link
-                        to="/"
-                        className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span>Back to Home</span>
-                    </Link>
+                <h1 className="mt-8 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Team</h1>
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">The people behind TradeHut.</p>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-center mb-16"
-                    >
-                        <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-full border border-blue-500/20 mb-4"
-                        >
-                            <Code className="w-4 h-4 text-blue-400" />
-                            <span className="text-sm text-blue-300 font-medium">Our Team</span>
-                        </motion.div>
-                        
-                        <h1 className="text-4xl lg:text-6xl font-bold text-white mb-4">
-                            Meet the
-                            <span className="block bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                                TradeHut Team
-                            </span>
-                        </h1>
-                        
-                        <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-                            The talented individuals behind our innovative technology solutions
-                        </p>
-                    </motion.div>
+                <ul className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                    {team.map((member) => (
+                        <li key={member.name}>
+                            <img
+                                src={member.image}
+                                alt={`${member.name}, ${member.role}`}
+                                className="aspect-[4/5] w-full rounded-xl object-cover"
+                                loading="lazy"
+                            />
+                            <h2 className="mt-5 text-lg font-semibold text-white">{member.name}</h2>
+                            <p className="text-sm text-brand-light">{member.role}</p>
+                            <p className="mt-3 text-sm leading-relaxed text-slate-400">{member.bio}</p>
+                            <div className="mt-4 flex gap-3">
+                                {member.links.map(({ label, href, icon: Icon }) => (
+                                    <a
+                                        key={label}
+                                        href={href}
+                                        target={href.startsWith('http') ? '_blank' : undefined}
+                                        rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                        className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+                                    >
+                                        <span className="sr-only">{`${member.name} on ${label}`}</span>
+                                        <Icon className="h-5 w-5" aria-hidden="true" />
+                                    </a>
+                                ))}
+                            </div>
+                        </li>
+                    ))}
+                </ul>
 
-                    <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {teamMembers.map((member, index) => (
-                            <motion.div
-                                key={member.id}
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={inView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ delay: index * 0.1 }}
-                                whileHover={{ y: -5 }}
-                                className="group"
-                            >
-                                <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-                                    <div className="relative mb-4">
-                                        <div className="w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-blue-500/20 to-purple-500/20">
-                                            <img
-                                                src={member.image}
-                                                alt={member.name}
-                                                className="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                    </div>
-                                    
-                                    <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
-                                    <p className="text-sm text-brand mb-3">{member.role}</p>
-                                    <p className="text-sm text-gray-400 mb-4">{member.bio}</p>
-                                    
-                                    <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                                        <a
-                                            href={member.linkedin}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center text-gray-400 hover:text-blue-400 hover:bg-white/10 transition-all"
-                                        >
-                                            <Linkedin className="w-4 h-4" />
-                                        </a>
-                                        <a
-                                            href={member.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"
-                                        >
-                                            <Github className="w-4 h-4" />
-                                        </a>
-                                        <a
-                                            href={`mailto:${member.email}`}
-                                            className="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center text-gray-400 hover:text-purple-400 hover:bg-white/10 transition-all"
-                                        >
-                                            <Mail className="w-4 h-4" />
-                                        </a>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
+                <div className="mt-24 flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 p-8 sm:flex-row sm:items-center sm:p-10">
+                    <div>
+                        <h2 className="text-xl font-semibold text-white">Want to work with us?</h2>
+                        <p className="mt-2 text-slate-400">We list open roles on the careers page.</p>
                     </div>
+                    <Link
+                        to="/careers"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5"
+                    >
+                        Careers
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                 </div>
-            </section>
-        </div>
+            </div>
+        </main>
     );
 };
 
 export default Team;
-

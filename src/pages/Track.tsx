@@ -1,162 +1,111 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Search, Package, Clock, CheckCircle, Code } from 'lucide-react';
+import { ArrowLeft, Check, Loader2, Phone } from 'lucide-react';
+import { sendTelegramMessage } from '../utils/telegram';
+import { CONTACT_PHONE, CONTACT_PHONE_HREF } from '../data/services';
+import { usePageMeta } from '../hooks/usePageMeta';
+
+/**
+ * Online tracking isn't live yet (the backend's /api/repairs/track endpoint is
+ * a stub), so this page sends a status request to the team instead of showing
+ * a made-up timeline. Swap in a real lookup once that endpoint returns data.
+ */
+
+type Status = 'idle' | 'submitting' | 'success' | 'error';
+
+const inputClass =
+    'block w-full rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand';
 
 const Track: React.FC = () => {
-    const [trackingId, setTrackingId] = useState('');
-    const [repairStatus, setRepairStatus] = useState<any>(null);
+    usePageMeta({ title: 'Repair status | TradeHut', description: 'Ask for an update on a TradeHut repair.', path: '/track' });
+    const id = useId();
+    const [status, setStatus] = useState<Status>('idle');
+    const [fields, setFields] = useState({ reference: '', name: '', phone: '' });
+    const set = (k: keyof typeof fields) => (e: React.ChangeEvent<HTMLInputElement>) => setFields((f) => ({ ...f, [k]: e.target.value }));
 
-    const handleTrack = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // Simulate tracking lookup
-        if (trackingId) {
-            setRepairStatus({
-                id: trackingId,
-                device: 'iPhone 14 Pro',
-                status: 'In Progress',
-                estimatedCompletion: '2024-01-20',
-                updates: [
-                    { date: '2024-01-15', status: 'Device Received', description: 'Your device has been received and is being diagnosed.' },
-                    { date: '2024-01-16', status: 'Diagnosis Complete', description: 'Diagnosis complete. Repair approved and in progress.' },
-                    { date: '2024-01-17', status: 'Repair In Progress', description: 'Device is currently being repaired by our technicians.' }
-                ]
-            });
-        }
-    };
-
-    const statusColors: { [key: string]: string } = {
-        'Received': 'text-blue-400',
-        'In Progress': 'text-yellow-400',
-        'Completed': 'text-green-400',
-        'Ready for Pickup': 'text-purple-400'
+        setStatus('submitting');
+        const ok = await sendTelegramMessage(
+            ['Repair status request (/track)', '', `Reference or device: ${fields.reference}`, `Name: ${fields.name}`, `Phone: ${fields.phone}`].join('\n'),
+        );
+        setStatus(ok ? 'success' : 'error');
     };
 
     return (
-        <div className="min-h-screen bg-black">
-            <section className="pt-32 pb-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 relative overflow-hidden">
-                <div className="absolute inset-0">
-                    <div className="absolute top-1/4 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
-                </div>
+        <main className="min-h-screen bg-slate-950">
+            <div className="mx-auto max-w-2xl px-4 pb-24 pt-32 sm:px-6">
+                <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white">
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    Home
+                </Link>
 
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <Link
-                        to="/"
-                        className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span>Back to Home</span>
-                    </Link>
+                <h1 className="mt-8 text-4xl font-semibold tracking-tight text-white">Repair status</h1>
+                <p className="mt-4 text-lg leading-relaxed text-slate-400">
+                    Online tracking is on its way. For now, send us your details and we'll get back to you with an update, or call{' '}
+                    <a href={CONTACT_PHONE_HREF} className="text-white underline underline-offset-4">
+                        {CONTACT_PHONE}
+                    </a>
+                    .
+                </p>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-center mb-12"
-                    >
-                        <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-full border border-blue-500/20 mb-4"
-                        >
-                            <Package className="w-4 h-4 text-blue-400" />
-                            <span className="text-sm text-blue-300 font-medium">Track Your Repair</span>
-                        </motion.div>
-                        
-                        <h1 className="text-4xl lg:text-6xl font-bold text-white mb-4">
-                            Track Your
-                            <span className="block bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                                Device Repair
-                            </span>
-                        </h1>
-                        
-                        <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                            Enter your tracking ID to check the status of your device repair
-                        </p>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 mb-8"
-                    >
-                        <form onSubmit={handleTrack} className="flex gap-4">
-                            <div className="relative flex-1">
-                                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                                <input
-                                    type="text"
-                                    placeholder="Enter tracking ID"
-                                    value={trackingId}
-                                    onChange={(e) => setTrackingId(e.target.value)}
-                                    className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 transition-colors"
-                                />
-                            </div>
-                            <motion.button
-                                type="submit"
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="px-8 py-4 bg-brand text-white rounded-xl font-medium hover:bg-brand-hover transition-all"
-                            >
-                                Track
-                            </motion.button>
-                        </form>
-                    </motion.div>
-
-                    {repairStatus && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10"
-                        >
-                            <div className="mb-6">
-                                <h3 className="text-2xl font-bold text-white mb-2">Repair Status</h3>
-                                <div className="flex items-center gap-4 text-gray-400">
-                                    <span>Tracking ID: {repairStatus.id}</span>
-                                    <span>•</span>
-                                    <span>{repairStatus.device}</span>
-                                </div>
-                            </div>
-
-                            <div className="mb-6 p-4 bg-white/5 rounded-xl border border-white/10">
-                                <div className="flex items-center gap-3 mb-2">
-                                    <Clock className="w-5 h-5 text-yellow-400" />
-                                    <span className="text-white font-medium">Current Status: {repairStatus.status}</span>
-                                </div>
-                                <p className="text-gray-400 text-sm">Estimated Completion: {repairStatus.estimatedCompletion}</p>
-                            </div>
-
+                {status === 'success' ? (
+                    <div role="status" className="mt-10 flex gap-3 rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-5 text-emerald-100">
+                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+                        <p>Thanks. We've got your request and will be in touch with an update.</p>
+                    </div>
+                ) : (
+                    <form onSubmit={handleSubmit} className="mt-10 space-y-5 rounded-xl border border-white/10 p-6 sm:p-8">
+                        <div>
+                            <label htmlFor={`${id}-ref`} className="mb-1.5 block text-sm font-medium text-slate-300">
+                                Repair reference or device
+                            </label>
+                            <input id={`${id}-ref`} required value={fields.reference} onChange={set('reference')} placeholder="e.g. 2041, or iPhone 13 screen" className={inputClass} />
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
                             <div>
-                                <h4 className="text-lg font-bold text-white mb-4">Repair Timeline</h4>
-                                <div className="space-y-4">
-                                    {repairStatus.updates.map((update: any, index: number) => (
-                                        <div key={index} className="flex gap-4">
-                                            <div className="flex flex-col items-center">
-                                                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                                                {index < repairStatus.updates.length - 1 && (
-                                                    <div className="w-0.5 h-full bg-blue-500/30 mt-2"></div>
-                                                )}
-                                            </div>
-                                            <div className="flex-1 pb-4">
-                                                <div className="flex items-center gap-2 mb-1">
-                                                    <CheckCircle className="w-4 h-4 text-green-400" />
-                                                    <span className="text-white font-medium">{update.status}</span>
-                                                    <span className="text-gray-400 text-sm">{update.date}</span>
-                                                </div>
-                                                <p className="text-gray-400 text-sm">{update.description}</p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
+                                <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-slate-300">
+                                    Name
+                                </label>
+                                <input id={`${id}-name`} required autoComplete="name" value={fields.name} onChange={set('name')} className={inputClass} />
                             </div>
-                        </motion.div>
-                    )}
-                </div>
-            </section>
-        </div>
+                            <div>
+                                <label htmlFor={`${id}-phone`} className="mb-1.5 block text-sm font-medium text-slate-300">
+                                    Phone
+                                </label>
+                                <input id={`${id}-phone`} required type="tel" autoComplete="tel" value={fields.phone} onChange={set('phone')} className={inputClass} />
+                            </div>
+                        </div>
+
+                        {status === 'error' && (
+                            <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
+                                We couldn't send your request. Please try again, or call{' '}
+                                <a href={CONTACT_PHONE_HREF} className="font-medium text-white underline underline-offset-4">
+                                    {CONTACT_PHONE}
+                                </a>
+                                .
+                            </p>
+                        )}
+
+                        <div className="flex flex-wrap items-center gap-3">
+                            <button
+                                type="submit"
+                                disabled={status === 'submitting'}
+                                className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-hover disabled:opacity-70"
+                            >
+                                {status === 'submitting' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                                {status === 'submitting' ? 'Sending' : 'Request an update'}
+                            </button>
+                            <a href={CONTACT_PHONE_HREF} className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">
+                                <Phone className="h-4 w-4" aria-hidden="true" />
+                                Call instead
+                            </a>
+                        </div>
+                    </form>
+                )}
+            </div>
+        </main>
     );
 };
 
 export default Track;
-

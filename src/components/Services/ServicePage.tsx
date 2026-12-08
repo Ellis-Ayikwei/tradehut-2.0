@@ -235,7 +235,7 @@ const ServicePage: React.FC<{ service: ServiceConfig }> = ({ service }) => {
                         <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-white/10 p-8 sm:p-10 lg:flex-row lg:items-center">
                             <div>
                                 <h2 className="text-2xl font-semibold tracking-tight text-white">Ready when you are</h2>
-                                <p className="mt-2 text-slate-400">Send a request and we'll reply within one business day, or call us now.</p>
+                                <p className="mt-2 text-slate-400">Send a request and we'll get back to you, or call us now.</p>
                             </div>
                             <div className="flex flex-wrap gap-3">
                                 <button type="button" onClick={() => openRequest()} className={primaryButton}>

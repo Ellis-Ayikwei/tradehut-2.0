@@ -118,12 +118,12 @@ const softwareDevelopment: ServiceConfig = {
         },
     ],
     process: [
-        { title: 'Discovery', description: 'We map your goals, users and constraints, then agree scope and budget.' },
-        { title: 'Design', description: 'Wireframes and a clickable prototype you can test before we write code.' },
-        { title: 'Build', description: 'Frontend, backend and data in short cycles, with a demo at the end of each.' },
-        { title: 'Test', description: 'Automated tests plus acceptance testing with your team.' },
-        { title: 'Launch', description: 'Hosting, domain, SSL and store submissions handled for you.' },
-        { title: 'Maintain', description: 'Fixes, updates and performance work once you are live.' },
+        { title: 'Discovery', description: 'Requirements gathering, research and technical planning.' },
+        { title: 'Design', description: 'Wireframes, UI and UX design, and a prototype.' },
+        { title: 'Build', description: 'Frontend, backend and database development.' },
+        { title: 'Test', description: 'Unit, integration and user acceptance testing.' },
+        { title: 'Launch', description: 'Server setup, domain configuration and SSL.' },
+        { title: 'Maintain', description: 'Bug fixes, updates and performance work.' },
     ],
     pricing: {
         note: 'Every project is quoted after a free discovery call. Packages are a starting point.',
@@ -172,11 +172,7 @@ const softwareDevelopment: ServiceConfig = {
         },
         {
             question: 'Can you maintain an app someone else built?',
-            answer: 'Yes. We start with a short code review, then offer a maintenance plan to keep it updated and secure.',
-        },
-        {
-            question: 'Who owns the code?',
-            answer: 'You do. The source code and accounts are handed over to you at launch.',
+            answer: 'Yes. We offer ongoing maintenance to keep applications updated, secure and running smoothly.',
         },
     ],
 };
@@ -201,7 +197,7 @@ const deviceRepair: ServiceConfig = {
     offerings: [
         {
             title: 'Smartphones',
-            description: 'iPhone, Samsung and other Android phones.',
+            description: 'iPhone and Android phones.',
             items: ['Screen replacement', 'Battery replacement', 'Charging port repair', 'Camera repair', 'Water damage'],
         },
         {
@@ -225,7 +221,7 @@ const deviceRepair: ServiceConfig = {
         { title: 'Free diagnosis', description: 'We find the fault and give you a fixed quote.' },
         { title: 'You approve', description: 'Nothing is repaired until you say yes to the price.' },
         { title: 'Repair', description: 'Fixed with original or high-grade parts, your choice.' },
-        { title: 'Quality check', description: 'We test every function before calling you.' },
+        { title: 'Quality check', description: 'Thorough testing to make sure everything works.' },
         { title: 'Collect', description: 'Pick up your device with a 90-day warranty.' },
     ],
     pricing: {
@@ -245,10 +241,6 @@ const deviceRepair: ServiceConfig = {
         {
             question: 'Is there a warranty?',
             answer: 'Yes. Every repair has a 90-day warranty on parts and labour.',
-        },
-        {
-            question: 'Will I lose my data?',
-            answer: 'Most repairs do not touch your data. If a repair could, we tell you first so you can back up.',
         },
     ],
 };
@@ -295,7 +287,7 @@ const itSolutions: ServiceConfig = {
     process: [
         { title: 'Assess', description: 'A consultation and audit of what you have today.' },
         { title: 'Propose', description: 'A written plan with costs, priorities and timelines.' },
-        { title: 'Implement', description: 'We set up and migrate with minimal downtime.' },
+        { title: 'Implement', description: 'Implementation and setup.' },
         { title: 'Optimise', description: 'Testing and tuning once everything is live.' },
         { title: 'Hand over', description: 'Documentation and training for your team.' },
         { title: 'Support', description: 'Ongoing monitoring and maintenance under your plan.' },
@@ -367,16 +359,16 @@ const techSupport: ServiceConfig = {
     ],
     process: [
         { title: 'Get in touch', description: `Call ${CONTACT_PHONE} or send a request below.` },
-        { title: 'Describe the issue', description: 'A technician asks the right questions up front.' },
-        { title: 'Diagnose', description: 'Most problems are diagnosed remotely in one session.' },
-        { title: 'Resolve', description: 'Fixed remotely, or we book an on-site visit.' },
-        { title: 'Follow up', description: 'We check back to make sure it stayed fixed.' },
-        { title: 'Prevent', description: 'You get notes on what happened and how to avoid it.' },
+        { title: 'Describe the issue', description: 'Tell a technician what is happening.' },
+        { title: 'Diagnose', description: 'Remote diagnosis and troubleshooting.' },
+        { title: 'Resolve', description: 'Resolution, or escalation if needed.' },
+        { title: 'Follow up', description: 'We check back to make sure you are happy.' },
+        { title: 'Prevent', description: 'Documentation and prevention tips.' },
     ],
     pricing: {
         from: 'GHC 1,000',
         unit: '/ month',
-        note: 'One-off support is quoted per job. Monthly plans include priority response.',
+        note: 'Plans are sized to your users, devices and the response you need.',
         factors: ['Number of users and devices', 'Remote, on-site or both', 'Response time you need'],
     },
     faqs: [

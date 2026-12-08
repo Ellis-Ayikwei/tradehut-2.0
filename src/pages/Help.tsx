@@ -29,19 +29,6 @@ const faqCategories = [
                 a: 'Yes! All repairs come with a 90-day warranty on parts and labor. Extended warranties are also available.'
             }
         ]
-    },
-    {
-        category: 'Billing & Payments',
-        questions: [
-            {
-                q: 'What payment methods do you accept?',
-                a: 'We accept all major credit cards, PayPal, and Apple Pay. Payment is typically due upon completion of service.'
-            },
-            {
-                q: 'Do you offer payment plans?',
-                a: 'Yes, we offer flexible payment plans for larger projects. Contact us to discuss options that work for you.'
-            }
-        ]
     }
 ];
 

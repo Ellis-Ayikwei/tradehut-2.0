@@ -34,56 +34,49 @@ const faqs = [
         id: 1,
         category: 'general',
         question: 'What services does TradeHut offer?',
-        answer: 'TradeHut provides comprehensive technology solutions including device repairs (smartphones, laptops, tablets), IT infrastructure support, custom software development (web, mobile & desktop), and 24/7 technical support. We serve both individual customers and businesses with cutting-edge solutions.',
+        answer: 'We repair smartphones, laptops, tablets and desktops, set up and look after IT for businesses, build custom software (web, mobile and desktop), and provide remote and on-site tech support, for individuals and businesses.',
         icon: <IconBulb className="w-6 h-6" />
     },
     {
         id: 2,
         category: 'repair',
         question: 'How long does a typical device repair take?',
-        answer: 'Most common repairs like screen replacements and battery changes are completed within 2-4 hours. Complex motherboard repairs may take 1-2 business days. We offer express service for urgent repairs, and you can track your repair status online in real-time.',
+        answer: 'Most screen and battery repairs take 2 to 4 hours. Complex repairs, or ones where we need to order parts, can take 1 to 2 business days. You get a time estimate with your quote.',
         icon: <Clock className="w-6 h-6" />
     },
     {
         id: 3,
         category: 'pricing',
         question: 'Do you offer warranty on repairs?',
-        answer: 'Yes! All our repairs come with a comprehensive 90-day warranty covering parts and labor. For screen replacements, we offer an extended 6-month warranty. Our premium parts come with manufacturer warranties up to 1 year.',
+        answer: 'Yes. Every repair has a 90-day warranty on parts and labour. Ask about extended cover when you book.',
         icon: <Shield className="w-6 h-6" />
     },
     {
         id: 4,
         category: 'repair',
         question: 'Do you use original parts for repairs?',
-        answer: 'We offer both original manufacturer parts and high-quality aftermarket alternatives. Original parts come with manufacturer warranty and are recommended for newer devices. Our aftermarket parts are thoroughly tested and offer excellent value with our standard warranty.',
+        answer: 'We offer original manufacturer parts and high-quality alternatives. We explain the difference in price and lifespan, and you choose.',
         icon: <Package className="w-6 h-6" />
     },
     {
         id: 5,
         category: 'support',
         question: 'What are your support hours?',
-        answer: 'Our physical locations are open Monday-Saturday 9AM-7PM. However, we offer 24/7 remote technical support for urgent issues. Our online chat support is available round the clock, and emergency on-site support can be arranged for business clients.',
+        answer: 'We\'re open Monday to Saturday, 9am to 6pm. Remote support is available 24/7 for urgent issues.',
         icon: <HeadphonesIcon className="w-6 h-6" />
-    },
-    {
-        id: 6,
-        category: 'pricing',
-        question: 'What payment methods do you accept?',
-        answer: 'We accept all major credit/debit cards, PayPal, Apple Pay, Google Pay, and bank transfers. For businesses, we offer NET 30 payment terms. We also provide flexible payment plans for repairs and purchases over $500.',
-        icon: <DollarSign className="w-6 h-6" />
     },
     {
         id: 7,
         category: 'general',
         question: 'Do you offer pickup and delivery services?',
-        answer: 'Yes! We offer free pickup and delivery within a 10-mile radius for repairs over $100. For other areas, we partner with secure courier services. You can also drop off your device at any of our locations or authorized service points.',
+        answer: 'Pickup can be arranged. Call us to check whether we cover your area and what it costs.',
         icon: <Package className="w-6 h-6" />
     },
     {
         id: 8,
         category: 'support',
         question: 'How can I track my repair status?',
-        answer: 'Once you drop off your device, you\'ll receive a tracking number via SMS and email. Use this on our website to check real-time status updates. You\'ll also receive automatic notifications at each stage of the repair process.',
+        answer: 'Online tracking is on its way. Until then, call us or send your repair details from the Track Repair page and we\'ll get back to you with an update.',
         icon: <Search className="w-6 h-6" />
     }
 ];
