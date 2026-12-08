@@ -7,8 +7,7 @@
  * can back them with real numbers.
  */
 
-// TODO: point this at the live storefront URL once confirmed.
-export const TRADEHUT_STORE_URL = 'https://tradehut.com';
+export const TRADEHUT_STORE_URL = 'https://thetradehut.com';
 
 export type ProductKind = 'own' | 'client';
 
@@ -58,14 +57,13 @@ export const products: Product[] = [
         name: 'TradeHut Store',
         kind: 'own',
         category: 'E-commerce and repairs',
-        tagline: 'Buy devices and track repairs in one place.',
+        tagline: 'Devices and repairs from one place.',
         summary:
-            'Our own storefront for phones, laptops, tablets and accessories, with repair booking and live job tracking built in. Orders, stock and repair jobs run from one admin.',
+            'Our own storefront for phones, laptops, tablets and accessories, with repair booking built in.',
         capabilities: [
             'Catalogue for phones, laptops, tablets and accessories',
             'Online ordering with order management',
-            'Repair booking and status tracking',
-            'Admin for products, orders, repairs and users',
+            'Repair booking',
         ],
         stack: ['React', 'Express', 'MongoDB'],
         url: TRADEHUT_STORE_URL,
