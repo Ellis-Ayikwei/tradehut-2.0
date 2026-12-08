@@ -1,15 +1,17 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import Footer from '../components/Layouts/Footer';
 import { ownProducts, clientWork } from '../data/products';
 import ProductFeature from '../components/Products/ProductFeature';
 import ClientWorkList from '../components/Products/ClientWorkList';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const AllProjects: React.FC = () => {
-    useEffect(() => {
-        document.title = 'Products and projects | TradeHut';
-    }, []);
+    usePageMeta({
+        title: 'Products and projects | TradeHut',
+        description: 'ScrubiMail, the TradeHut Store and the web and mobile platforms TradeHut has built for clients.',
+        path: '/projects',
+    });
 
     return (
         <div className="min-h-screen bg-slate-950">
@@ -58,7 +60,6 @@ const AllProjects: React.FC = () => {
                     </Link>
                 </section>
             </main>
-            <Footer />
         </div>
     );
 };
