@@ -45,7 +45,7 @@ const ProductFeature: React.FC<ProductFeatureProps> = ({ product, reversed = fal
                         Visit {displayHost(product.url)}
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-                    <p className="text-sm text-slate-500">Built with {product.stack.join(', ')}</p>
+                    {product.stack && <p className="text-sm text-slate-500">Built with {product.stack.join(', ')}</p>}
                 </div>
             </div>
 
@@ -58,7 +58,7 @@ const ProductFeature: React.FC<ProductFeatureProps> = ({ product, reversed = fal
                         height={image.height}
                         loading="lazy"
                         decoding="async"
-                        className="h-auto w-full"
+                        className="h-auto w-full rounded-xl border border-white/10 shadow-2xl shadow-black/40"
                     />
                 </div>
             )}

@@ -15,7 +15,7 @@ const ClientWorkList: React.FC<{ items: Product[] }> = ({ items }) => (
                 >
                     <span className="text-base font-medium text-white sm:col-span-3">{p.name}</span>
                     <span className="text-sm text-slate-400 sm:col-span-5">{p.tagline}</span>
-                    <span className="text-sm text-slate-500 sm:col-span-3">{p.stack.join(' · ')}</span>
+                    <span className="text-sm text-slate-500 sm:col-span-3">{p.stack?.join(' · ')}</span>
                     <span className="flex items-center gap-1 text-sm text-slate-400 group-hover:text-white sm:col-span-1 sm:justify-end">
                         <span className="sm:sr-only">{displayHost(p.url)}</span>
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />

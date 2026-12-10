@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
+import { ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react';
 import ContactModal from './ContactModal';
 import { services } from '../../data/services';
-import { products } from '../../data/products';
+import { products, TRADEHUT_STORE_URL, displayHost } from '../../data/products';
 
 const scrubimail = products.find((p) => p.slug === 'scrubimail');
+/** Every project with a real screenshot, our own products first. */
+const showcase = products.filter((p) => p.image);
 
 export default function Hero() {
     const [contactOpen, setContactOpen] = useState(false);
@@ -13,7 +16,7 @@ export default function Hero() {
     return (
         <>
             <section className="bg-slate-950 pt-16">
-                <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8 lg:pb-28">
+                <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:px-8 lg:pb-28">
                     <div>
                         {scrubimail && (
                             <a
@@ -23,45 +26,95 @@ export default function Hero() {
                                 className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-sm text-slate-300 transition-colors hover:border-white/20 hover:text-white"
                             >
                                 <span className="font-medium text-brand-light">New</span>
-                                <span>ScrubiMail email verification is live</span>
+                                <span>ScrubiMail now verifies and sends email</span>
                                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                         )}
 
-                        <h1 className="mt-8 text-4xl font-semibold tracking-tight text-white sm:text-5xl xl:text-6xl">
+                        <h1 className="mt-8 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
                             Effortless technology, expertly managed.
                         </h1>
                         <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
-                            Software engineering, AI and device repair under one roof. We build custom software and automation for businesses
-                            and fix the devices they run on, across Ghana.
+                            Software engineering, AI and device repair under one roof. We build software for businesses, fix the devices they
+                            run on, and run our own store in Ghana.
                         </p>
 
-                        <div className="mt-10 flex flex-wrap gap-3">
+                        <div className="mt-10">
+                            <a
+                                href={TRADEHUT_STORE_URL}
+                                className="group inline-flex items-center gap-3 rounded-xl bg-brand px-6 py-4 text-base font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                            >
+                                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                                Shop the TradeHut Store
+                                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                            </a>
+                            <p className="mt-3 text-sm text-slate-400">
+                                Deals, Bid Central and requests for quote at {displayHost(TRADEHUT_STORE_URL)}
+                            </p>
+                        </div>
+
+                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                             <button
                                 type="button"
                                 onClick={() => setContactOpen(true)}
-                                className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                                className="inline-flex items-center rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5"
                             >
                                 Get a free quote
-                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </button>
-                            <a
-                                href="#services"
-                                className="inline-flex items-center rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                            >
+                            <a href="#services" className="text-sm font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline">
                                 Explore services
                             </a>
                         </div>
                     </div>
 
-                    {scrubimail?.image && (
-                        <img
-                            src={scrubimail.image.src}
-                            alt={scrubimail.image.alt}
-                            width={scrubimail.image.width}
-                            height={scrubimail.image.height}
-                            className="h-auto w-full"
-                        />
+                    {showcase.length > 0 && (
+                        <TabGroup>
+                            <TabList aria-label="Projects we've built" className="flex flex-wrap gap-2">
+                                {showcase.map((p) => (
+                                    <Tab
+                                        key={p.slug}
+                                        className="rounded-full border border-white/10 px-3.5 py-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-white focus:outline-none data-[selected]:border-white data-[selected]:bg-white data-[selected]:text-slate-900 data-[focus]:outline data-[focus]:outline-2 data-[focus]:outline-offset-2 data-[focus]:outline-brand-light"
+                                    >
+                                        {p.name}
+                                    </Tab>
+                                ))}
+                            </TabList>
+                            <TabPanels className="mt-4">
+                                {showcase.map((p, i) => (
+                                    <TabPanel key={p.slug} className="focus:outline-none">
+                                        <a
+                                            href={p.url}
+                                            target={p.url === TRADEHUT_STORE_URL ? undefined : '_blank'}
+                                            rel="noopener noreferrer"
+                                            className="group block overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/40"
+                                        >
+                                            <img
+                                                src={p.image!.src}
+                                                alt={p.image!.alt}
+                                                width={p.image!.width}
+                                                height={p.image!.height}
+                                                loading={i === 0 ? 'eager' : 'lazy'}
+                                                className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.01]"
+                                            />
+                                        </a>
+                                        <div className="mt-3 flex items-center justify-between gap-4 text-sm">
+                                            <p className="text-slate-400">
+                                                <span className="font-medium text-white">{p.name}</span> · {p.kind === 'own' ? 'Our product' : 'Client work'}
+                                            </p>
+                                            <a
+                                                href={p.url}
+                                                target={p.url === TRADEHUT_STORE_URL ? undefined : '_blank'}
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1 text-slate-300 hover:text-white"
+                                            >
+                                                {displayHost(p.url)}
+                                                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                                            </a>
+                                        </div>
+                                    </TabPanel>
+                                ))}
+                            </TabPanels>
+                        </TabGroup>
                     )}
                 </div>
             </section>
